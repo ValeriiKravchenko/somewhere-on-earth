@@ -1,0 +1,71 @@
+---
+import { UI, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={`/${locale}/`}>
+      Somewhere on Earth
+    </a>
+    <nav aria-label={t.navigation}>
+      <a href={`/${locale}/`}>{t.home}</a>
+      <a href={`/${locale}/#explore`}>{t.explore}</a>
+      <a href={`/${locale}/#about`}>{t.about}</a>
+    </nav>
+    <nav class="languages" aria-label={t.language}>
+      <a href="/en/" lang="en" hreflang="en" aria-current={locale === 'en' ? 'page' : undefined}>
+        EN
+      </a>
+      <a href="/ru/" lang="ru" hreflang="ru" aria-current={locale === 'ru' ? 'page' : undefined}>
+        RU
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--color-background);
+    border-bottom: 1px solid #10282120;
+  }
+
+  .header-inner,
+  nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .header-inner {
+    justify-content: space-between;
+    padding-block: 1rem;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .brand {
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    font-size: 1.25rem;
+  }
+
+  .languages a[aria-current='page'] {
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+</style>
