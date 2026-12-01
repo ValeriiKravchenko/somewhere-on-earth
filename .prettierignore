@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.idea/
+pnpm-lock.yaml
+coverage/
+playwright-report/
+test-results/
