@@ -47,10 +47,10 @@ const themes = [
 
 <style>
   .hero {
-    color: var(--color-white);
+    color: var(--color-deep-ocean);
     background:
-      radial-gradient(ellipse at 90% 100%, #287f80, transparent 65%),
-      linear-gradient(125deg, #102821, #164b48);
+      radial-gradient(ellipse at 100% 100%, var(--color-lagoon), transparent 65%),
+      linear-gradient(135deg, var(--color-sea-foam), var(--color-sky));
   }
 
   .hero-inner {
@@ -64,7 +64,6 @@ const themes = [
   }
 
   .eyebrow {
-    color: var(--color-lagoon);
     font-weight: 650;
     letter-spacing: 0.08em;
   }
@@ -74,6 +73,7 @@ const themes = [
     font-size: clamp(2.5rem, 7vw, 5.5rem);
     line-height: 1.05;
     letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
   }
 
   .intro {
@@ -83,21 +83,23 @@ const themes = [
 
   .action {
     display: inline-flex;
+    align-items: center;
     gap: 1rem;
     padding: 0.85rem 1.4rem;
-    border-radius: 0.4rem;
-    background: var(--color-lagoon);
-    color: var(--color-forest);
+    border-radius: 0.5rem;
+    background: var(--color-deep-ocean);
+    color: var(--color-white);
     font-weight: 700;
     text-decoration: none;
   }
 
   .action:hover {
     background: var(--color-white);
+    color: var(--color-deep-ocean);
   }
 
   .section {
-    padding-block: 4rem;
+    padding-block: clamp(2.5rem, 6vw, 4rem);
   }
 
   h2 {
@@ -114,9 +116,18 @@ const themes = [
 
   .theme {
     background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-sky);
     border-radius: 0.75rem;
-    border-top: 4px solid var(--color-ocean);
     padding: 1.75rem;
+  }
+
+  .theme:nth-child(2) {
+    border-top-color: var(--color-turquoise);
+  }
+
+  .theme:nth-child(3) {
+    border-top-color: var(--color-ocean);
   }
 
   .theme p {
@@ -125,7 +136,7 @@ const themes = [
   }
 
   .about {
-    background: #e5e9df;
+    background: var(--color-sea-foam);
   }
 
   .about p {

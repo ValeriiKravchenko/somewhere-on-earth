@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light;
+  --color-deep-ocean: #123b56;
+  --color-ocean: #167ba7;
+  --color-turquoise: #20b8bc;
+  --color-lagoon: #80dedb;
+  --color-sky: #a9ddf5;
+  --color-sea-foam: #e5f5fa;
+  --color-background: #f8fcff;
+  --color-sand: #f3e9d7;
+  --color-white: #ffffff;
+  --color-muted: #456477;
+  --color-border: #c6e3ef;
+  --color-focus: #123b56;
+  --container-width: 75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  line-height: 1.6;
+  color: var(--color-deep-ocean);
+  background: var(--color-background);
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: min(calc(100% - 2rem), var(--container-width));
+  margin-inline: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px var(--color-white);
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-white);
+  color: var(--color-deep-ocean);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}

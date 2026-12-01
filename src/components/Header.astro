@@ -33,7 +33,7 @@ const t = UI[locale];
 <style>
   .site-header {
     background: var(--color-background);
-    border-bottom: 1px solid #10282120;
+    border-bottom: 1px solid var(--color-border);
   }
 
   .header-inner,
@@ -55,6 +55,7 @@ const t = UI[locale];
 
   a:hover {
     text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
 
   .brand {
@@ -63,9 +64,24 @@ const t = UI[locale];
     font-size: 1.25rem;
   }
 
+  .languages {
+    gap: 0.5rem;
+  }
+
+  .languages a {
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.5rem;
+  }
+
   .languages a[aria-current='page'] {
+    background: var(--color-sky);
     font-weight: 750;
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
+  }
+
+  @media (max-width: 40rem) {
+    .header-inner > nav:not(.languages) {
+      order: 1;
+      width: 100%;
+    }
   }
 </style>
