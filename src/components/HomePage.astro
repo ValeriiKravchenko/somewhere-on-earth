@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { UI, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const themes = [
+  { title: t.places, description: t.placesText },
+  { title: t.nature, description: t.natureText },
+  { title: t.films, description: t.filmsText },
+];
+---
+
+<BaseLayout locale={locale} title="Somewhere on Earth" description={t.description}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h1>{t.headline}</h1>
+      <p class="intro">{t.intro}</p>
+      <a class="action" href="#explore">
+        {t.action} <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </section>
+  <section class="container section" id="explore">
+    <h2>{t.exploreTitle}</h2>
+    <div class="themes">
+      {themes.map((theme) => (
+        <article class="theme">
+          <h3>{theme.title}</h3>
+          <p>{theme.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="about" id="about">
+    <div class="container section">
+      <h2>{t.aboutTitle}</h2>
+      <p>{t.aboutText}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    color: var(--color-white);
+    background:
+      radial-gradient(ellipse at 90% 100%, #287f80, transparent 65%),
+      linear-gradient(125deg, #102821, #164b48);
+  }
+
+  .hero-inner {
+    min-height: 32rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.5rem;
+    padding-block: 4rem;
+  }
+
+  .eyebrow {
+    color: var(--color-lagoon);
+    font-weight: 650;
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    max-width: 15ch;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
+
+  .intro {
+    max-width: 40rem;
+    font-size: 1.2rem;
+  }
+
+  .action {
+    display: inline-flex;
+    gap: 1rem;
+    padding: 0.85rem 1.4rem;
+    border-radius: 0.4rem;
+    background: var(--color-lagoon);
+    color: var(--color-forest);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .action:hover {
+    background: var(--color-white);
+  }
+
+  .section {
+    padding-block: 4rem;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+
+  .theme {
+    background: var(--color-white);
+    border-radius: 0.75rem;
+    border-top: 4px solid var(--color-ocean);
+    padding: 1.75rem;
+  }
+
+  .theme p {
+    color: var(--color-muted);
+    margin-top: 0.75rem;
+  }
+
+  .about {
+    background: #e5e9df;
+  }
+
+  .about p {
+    max-width: 45rem;
+  }
+</style>
