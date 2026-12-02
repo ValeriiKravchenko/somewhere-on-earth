@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/ui';
+import type { Place } from '../types/place';
+
+interface Props {
+  place: Place;
+  locale: Locale;
+}
+
+const { place, locale } = Astro.props;
+const licenseUrl =
+  place.image.license === 'CC0 1.0'
+    ? 'https://creativecommons.org/publicdomain/zero/1.0/'
+    : 'https://creativecommons.org/licenses/by-sa/4.0/';
+const changes =
+  locale === 'ru'
+    ? 'Размер, формат и кадрирование изменены'
+    : 'Resized, reformatted and cropped for display';
+---
+
+<article class="place-card">
+  <Image
+    src={place.image.asset}
+    alt={place.image.alt[locale]}
+    width={800}
+    format="webp"
+    loading="lazy"
+  />
+  <div class="content">
+    <p class="region">{place.region[locale]}</p>
+    <h2>{place.name[locale]}</h2>
+    <p>{place.summary[locale]}</p>
+    <a class="source" href={place.sourceUrl}>
+      {locale === 'ru' ? 'Источник информации' : 'Information source'}
+    </a>
+    <p class="credit">
+      <a href={place.image.sourceUrl}>{place.image.author}</a> ·
+      <a href={licenseUrl}>{place.image.license}</a> · {changes}
+    </p>
+  </div>
+</article>
+
+<style>
+  .place-card {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--color-white);
+    display: flex;
+    flex-direction: column;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    flex: 1;
+  }
+
+  .region,
+  .credit {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    line-height: 1.2;
+  }
+
+  .source {
+    margin-top: auto;
+    font-size: 0.9rem;
+  }
+
+  .credit {
+    overflow-wrap: anywhere;
+  }
+</style>
