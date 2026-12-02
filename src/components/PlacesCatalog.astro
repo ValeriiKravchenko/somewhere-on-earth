@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceCard from './PlaceCard.astro';
+import { PLACES } from '../data/places';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = {
+  en: { title: 'Remarkable places', intro: 'Discover the extraordinary landscapes of our planet.' },
+  ru: { title: 'Удивительные места', intro: 'Открой необыкновенные пейзажи нашей планеты.' },
+}[locale];
+---
+
+<BaseLayout locale={locale} title={`${copy.title} | Somewhere on Earth`} description={copy.intro}>
+  <div class="container catalog">
+    <div class="heading">
+      <h1>{copy.title}</h1>
+      <p>{copy.intro}</p>
+    </div>
+    <div class="places-grid">
+      {PLACES.map((place) => (
+        <PlaceCard place={place} locale={locale} />
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .catalog {
+    padding-block: clamp(2rem, 6vw, 5rem);
+  }
+
+  .heading {
+    margin-bottom: 2rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+
+  .heading p {
+    color: var(--color-muted);
+    max-width: 42rem;
+  }
+
+  .places-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.5rem;
+  }
+</style>

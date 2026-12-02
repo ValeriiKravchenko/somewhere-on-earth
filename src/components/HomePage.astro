@@ -36,6 +36,11 @@ const themes = [
         </article>
       ))}
     </div>
+    <p class="catalog-link">
+      <a href={`/${locale}/places/`}>
+        {t.places} <span aria-hidden="true">→</span>
+      </a>
+    </p>
   </section>
   <section class="about" id="about">
     <div class="container section">
@@ -141,5 +146,9 @@ const themes = [
 
   .about p {
     max-width: 45rem;
+  }
+  .catalog-link {
+    margin-top: 1.5rem;
+    font-weight: 700;
   }
 </style>
