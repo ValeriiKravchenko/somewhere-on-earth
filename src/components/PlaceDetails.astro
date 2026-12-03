@@ -1,0 +1,149 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoCredit from './PhotoCredit.astro';
+import { PLACE_DETAILS } from '../data/place-details';
+import type { Locale } from '../i18n/ui';
+import type { Place } from '../types/place';
+
+interface Props {
+  place: Place;
+  locale: Locale;
+}
+
+const { place, locale } = Astro.props;
+const details = PLACE_DETAILS[place.slug];
+const copy =
+  locale === 'ru'
+    ? { back: 'Все места', sources: 'Источники', more: 'Подробнее о месте' }
+    : { back: 'All places', sources: 'Sources', more: 'More about this place' };
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${place.name[locale]} | Somewhere on Earth`}
+  description={place.summary[locale]}
+>
+  <article class="container place-details">
+    <a class="back" href={`/${locale}/places/`}>
+      ← {copy.back}
+    </a>
+    <header class="heading">
+      <p class="region">{place.region[locale]}</p>
+      <h1>{place.name[locale]}</h1>
+      {details && <p class="subtitle">{details.subtitle[locale]}</p>}
+    </header>
+    <figure class="photograph">
+      <Image
+        src={place.image.asset}
+        alt={place.image.alt[locale]}
+        width={Math.min(1600, place.image.asset.width)}
+        format="webp"
+        loading="eager"
+      />
+      <figcaption>
+        <PhotoCredit image={place.image} locale={locale} />
+      </figcaption>
+    </figure>
+    <div class="story">
+      <p class="intro">{place.summary[locale]}</p>
+      {details?.sections.map((section) => (
+        <section>
+          <h2>{section.title[locale]}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p>{paragraph[locale]}</p>
+          ))}
+          <div class="sources">
+            <h3>{copy.sources}</h3>
+            <ul>
+              {section.sources.map((source) => (
+                <li>
+                  <a href={source.url}>{source.title[locale]}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
+      <p class="more">
+        <a href={place.sourceUrl}>{copy.more}</a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .place-details {
+    padding-block: clamp(2rem, 6vw, 5rem);
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+  .heading {
+    margin-bottom: 1.5rem;
+  }
+  .region {
+    color: var(--color-muted);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .subtitle {
+    margin-top: 0.75rem;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+  }
+  .photograph {
+    margin: 0;
+  }
+  .photograph img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 38rem;
+    object-fit: contain;
+    background: var(--color-sea-foam);
+    border-radius: 0.75rem;
+  }
+  figcaption {
+    margin-top: 0.5rem;
+  }
+  .story {
+    max-width: 46rem;
+    margin-inline: auto;
+    margin-top: 2rem;
+  }
+  .intro {
+    font-size: 1.25rem;
+  }
+  section {
+    margin-top: 2.5rem;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    line-height: 1.25;
+  }
+  section p {
+    margin-top: 1rem;
+  }
+  .sources {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-left: 3px solid var(--color-sky);
+    background: var(--color-white);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+  .sources h3 {
+    font-size: 1rem;
+  }
+  .sources ul {
+    margin: 0.5rem 0 0;
+    padding-inline-start: 1.25rem;
+  }
+  .more {
+    margin-top: 2rem;
+  }
+</style>

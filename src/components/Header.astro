@@ -8,7 +8,8 @@ interface Props {
 const { locale } = Astro.props;
 const t = UI[locale];
 const isCatalog = /^\/(en|ru)\/places\/?$/.test(Astro.url.pathname);
-const languagePath = (target: Locale) => `/${target}/${isCatalog ? 'places/' : ''}`;
+const languagePath = (target: Locale) =>
+  Astro.url.pathname.replace(/^\/(en|ru)(?=\/|$)/, `/${target}`);
 ---
 
 <header class="site-header">
