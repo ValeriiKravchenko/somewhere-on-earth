@@ -1,0 +1,17 @@
+---
+import PlaceDetails from '../../../components/PlaceDetails.astro';
+import { PLACES } from '../../../data/places';
+import type { Place } from '../../../types/place';
+
+export function getStaticPaths() {
+  return PLACES.map((place) => ({ params: { slug: place.slug }, props: { place } }));
+}
+
+interface Props {
+  place: Place;
+}
+
+const { place } = Astro.props;
+---
+
+<PlaceDetails place={place} locale="en" />

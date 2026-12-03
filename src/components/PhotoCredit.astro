@@ -1,0 +1,43 @@
+---
+import type { Locale } from '../i18n/ui';
+import type { Place } from '../types/place';
+
+interface Props {
+  image: Place['image'];
+  locale: Locale;
+  cropped?: boolean;
+}
+
+const { image, locale, cropped = false } = Astro.props;
+const licenseUrl =
+  image.license === 'CC0 1.0'
+    ? 'https://creativecommons.org/publicdomain/zero/1.0/'
+    : 'https://creativecommons.org/licenses/by-sa/4.0/';
+const copy =
+  locale === 'ru'
+    ? {
+        author: 'Фото:',
+        changes: cropped
+          ? 'Размер, формат и кадрирование изменены для показа'
+          : 'Размер и формат изменены для показа',
+      }
+    : {
+        author: 'Photography:',
+        changes: cropped
+          ? 'Resized, reformatted and cropped for display'
+          : 'Resized and reformatted for display',
+      };
+---
+
+<p class="credit">
+  {copy.author} <a href={image.sourceUrl}>{image.author}</a> ·
+  <a href={licenseUrl}>{image.license}</a> · {copy.changes}
+</p>
+
+<style>
+  .credit {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+  }
+</style>

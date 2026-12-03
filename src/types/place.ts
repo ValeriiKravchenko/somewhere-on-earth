@@ -17,3 +17,19 @@ export interface Place {
   };
   readonly sourceUrl: string;
 }
+
+export interface EditorialSource {
+  readonly title: LocalizedText;
+  readonly url: string;
+}
+
+export interface PlaceSection {
+  readonly title: LocalizedText;
+  readonly paragraphs: readonly LocalizedText[];
+  readonly sources: readonly EditorialSource[];
+}
+
+export interface PlaceDetails {
+  readonly subtitle: LocalizedText;
+  readonly sections: readonly PlaceSection[];
+}
