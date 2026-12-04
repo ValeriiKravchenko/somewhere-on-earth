@@ -1,5 +1,26 @@
-import aitutakiHero from '../../assets/places/aitutaki-hero.jpg';
-import type { EditorialSource, PlaceDetails } from '../../types/place';
+import type { ImageMetadata } from 'astro';
+import type { EditorialSource, PlaceDetails, PlaceImage } from '../../types/place';
+
+const heroAssets = import.meta.glob<ImageMetadata>('../../assets/places/aitutaki-hero.jpg', {
+  eager: true,
+  import: 'default',
+});
+
+const aitutakiHero = heroAssets['../../assets/places/aitutaki-hero.jpg'] as
+  ImageMetadata | undefined;
+
+const heroImage: PlaceImage | undefined = aitutakiHero
+  ? {
+      asset: aitutakiHero,
+      alt: {
+        en: 'Palm trees leaning over the turquoise lagoon and sandy shore of Aitutaki',
+        ru: 'Пальмы над бирюзовой лагуной и песчаным берегом Аитутаки',
+      },
+      author: 'Julius Silver',
+      sourceUrl: 'https://pixabay.com/ro/photos/insulele-cook-plaj%C4%83-palmieri-nisip-3998261/',
+      license: 'Pixabay Content License',
+    }
+  : undefined;
 
 const biodiversity: EditorialSource = {
   title: {
@@ -23,16 +44,7 @@ const conservation: EditorialSource = {
 };
 
 export const AITUTAKI_DETAILS: PlaceDetails = {
-  heroImage: {
-    asset: aitutakiHero,
-    alt: {
-      en: 'Palm trees leaning over the turquoise lagoon and sandy shore of Aitutaki',
-      ru: 'Пальмы над бирюзовой лагуной и песчаным берегом Аитутаки',
-    },
-    author: 'Julius Silver',
-    sourceUrl: 'https://pixabay.com/ro/photos/insulele-cook-plaj%C4%83-palmieri-nisip-3998261/',
-    license: 'Pixabay Content License',
-  },
+  ...(heroImage ? { heroImage } : {}),
   subtitle: {
     en: 'Between a volcanic island and a ring of coral',
     ru: 'Между вулканическим островом и коралловым кольцом',
