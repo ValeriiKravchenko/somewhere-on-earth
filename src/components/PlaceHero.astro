@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import PhotoCredit from './PhotoCredit.astro';
+import type { Locale } from '../i18n/ui';
+import type { LocalizedText, Place, PlaceImage } from '../types/place';
+
+interface Props {
+  place: Place;
+  image: PlaceImage;
+  subtitle?: LocalizedText | undefined;
+  locale: Locale;
+}
+
+const { place, image, subtitle, locale } = Astro.props;
+const width = Math.min(2400, image.asset.width);
+const widths = [640, 960, 1280, 1920, width].filter((value) => value <= width);
+---
+
+<figure class="hero">
+  <div class="scene">
+    <Image
+      src={image.asset}
+      alt={image.alt[locale]}
+      width={width}
+      widths={[...new Set(widths)]}
+      sizes="100vw"
+      format="webp"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <header class="hero-copy">
+      <div class="container">
+        <p class="region">{place.region[locale]}</p>
+        <h1>{place.name[locale]}</h1>
+        {subtitle && <p class="subtitle">{subtitle[locale]}</p>}
+      </div>
+    </header>
+  </div>
+  <figcaption class="container">
+    <PhotoCredit image={image} locale={locale} cropped />
+  </figcaption>
+</figure>
+
+<style>
+  .hero {
+    margin: 0;
+  }
+
+  .scene {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: clamp(28rem, 50vw, 48rem);
+    background: var(--color-deep-ocean);
+    color: var(--color-white);
+  }
+
+  .scene img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+  }
+
+  .scene::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(5 27 48 / 25%), rgb(5 27 48 / 10%) 40%, transparent 60%);
+  }
+
+  .hero-copy {
+    padding-block: 3rem;
+    text-shadow: 0 2px 8px rgb(0 0 0 / 35%);
+    transform: translateY(-10%);
+  }
+
+  .region {
+    font-size: 0.95rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(3.5rem, 6.75vw, 6rem);
+    line-height: 1.05;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    margin-block: 0.5rem 1rem;
+  }
+
+  .subtitle {
+    max-width: 30rem;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 45rem) {
+    .scene {
+      display: block;
+      min-height: 0;
+    }
+
+    .scene img {
+      position: static;
+      display: block;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-position: 70% center;
+    }
+
+    .scene::before {
+      display: none;
+    }
+
+    .hero-copy {
+      padding-block: 1.5rem 2rem;
+      text-shadow: none;
+      transform: none;
+    }
+  }
+</style>

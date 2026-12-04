@@ -1,18 +1,20 @@
 ---
 import type { Locale } from '../i18n/ui';
-import type { Place } from '../types/place';
+import type { PhotoLicense, PlaceImage } from '../types/place';
 
 interface Props {
-  image: Place['image'];
+  image: PlaceImage;
   locale: Locale;
   cropped?: boolean;
 }
 
 const { image, locale, cropped = false } = Astro.props;
-const licenseUrl =
-  image.license === 'CC0 1.0'
-    ? 'https://creativecommons.org/publicdomain/zero/1.0/'
-    : 'https://creativecommons.org/licenses/by-sa/4.0/';
+const LICENSE_URLS: Record<PhotoLicense, string> = {
+  'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
+  'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
+  'Pixabay Content License': 'https://pixabay.com/service/license-summary/',
+};
+const licenseUrl = LICENSE_URLS[image.license];
 const copy =
   locale === 'ru'
     ? {
